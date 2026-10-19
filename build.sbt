@@ -23,9 +23,6 @@ lazy val root = (project in file("."))
     Compile / PB.targets                                  := Seq(
       scalapb.gen(grpc = true) -> (Compile / sourceManaged).value / "scalapb"
     ),
-    sbtprotoc.ProtocPlugin.autoImport.PB.protocExecutable := file(
-      sys.env.getOrElse("PROTOC", "/opt/homebrew/bin/protoc")
-    ),
     libraryDependencies ++= Seq(
       "io.grpc"               % "grpc-netty"           % "1.63.0",
       "com.thesamet.scalapb" %% "scalapb-runtime-grpc" % scalapb.compiler.Version.scalapbVersion,
