@@ -1,26 +1,26 @@
-val scala3 = "3.3.3"
+val scala3 = "3.3.8"
 
-addCommandAlias("fmt", "all scalafmtSbt scalafmt test:scalafmt")
-addCommandAlias("check", "all scalafmtSbtCheck scalafmtCheck test:scalafmtCheck")
+addCommandAlias("fmt", "all scalafmtSbt scalafmt Test/scalafmt")
+addCommandAlias("check", "all scalafmtSbtCheck scalafmtCheck Test/scalafmtCheck")
 
 lazy val root = (project in file("."))
   .settings(
-    name                                                  := "zio-agones",
-    organization                                          := "com.devsisters",
-    homepage                                              := Some(uri("https://github.com/devsisters/zio-agones")),
-    scalaVersion                                          := scala3,
-    licenses                                              := List("Apache-2.0" -> uri("http://www.apache.org/licenses/LICENSE-2.0")),
-    scmInfo                                               := Some(
+    name                             := "zio-agones",
+    organization                     := "com.devsisters",
+    homepage                         := Some(uri("https://github.com/devsisters/zio-agones")),
+    scalaVersion                     := scala3,
+    licenses                         := List("Apache-2.0" -> uri("http://www.apache.org/licenses/LICENSE-2.0")),
+    scmInfo                          := Some(
       ScmInfo(
         uri("https://github.com/devsisters/zio-agones"),
         "scm:git:git@github.com:devsisters/zio-agones.git"
       )
     ),
-    developers                                            := List(
+    developers                       := List(
       Developer("ghostdogpr", "Pierre Ricadat", "ghostdogpr@gmail.com", uri("https://github.com/ghostdogpr"))
     ),
-    libraryDependencies += "dev.zio"                      %% "zio-streams" % "2.1.25",
-    Compile / PB.targets                                  := Seq(
+    libraryDependencies += "dev.zio" %% "zio-streams" % "2.1.25",
+    Compile / PB.targets             := Seq(
       scalapb.gen(grpc = true) -> (Compile / sourceManaged).value / "scalapb"
     ),
     libraryDependencies ++= Seq(
