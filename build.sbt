@@ -1,4 +1,4 @@
-val scala3 = "3.3.3"
+val scala3 = "3.3.8"
 
 addCommandAlias("fmt", "all scalafmtSbt scalafmt test:scalafmt")
 addCommandAlias("check", "all scalafmtSbtCheck scalafmtCheck test:scalafmtCheck")
